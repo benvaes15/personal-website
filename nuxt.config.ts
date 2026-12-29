@@ -7,4 +7,11 @@ export default defineNuxtConfig({
   fonts: {
     defaults: { weights: [400, 500, 600] },
   },
+  site: {
+    url: "https://benvaes.be",
+    name: "Ben Vaes",
+    description:
+      "Web developer in Belgium. Building, learning and writing it down.",
+    defaultLocale: "en",
+  },
 });
