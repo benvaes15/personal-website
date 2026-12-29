@@ -2,7 +2,7 @@
 export default defineNuxtConfig({
   modules: ["@nuxtjs/seo", "@nuxt/fonts", "@nuxt/image"],
   compatibilityDate: "2025-07-15",
-  devtools: { enabled: true },
+  devtools: { enabled: false },
   css: ["~/assets/css/main.css"],
   fonts: {
     defaults: { weights: [400, 500, 600] },
