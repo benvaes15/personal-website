@@ -11,7 +11,7 @@ export default defineNuxtConfig({
     url: "https://benvaes.be",
     name: "Ben Vaes",
     description:
-      "Web developer in Belgium. Building, learning and writing it down.",
+      "Developer in Belgium. Building, learning and writing it down.",
     defaultLocale: "en",
   },
 });
