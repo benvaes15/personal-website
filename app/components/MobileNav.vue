@@ -18,6 +18,7 @@ nav {
   background: var(--text);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15);
 }
 nav a {
   display: flex;

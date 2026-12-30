@@ -70,4 +70,16 @@ footer {
     align-items: flex-end;
   }
 }
+
+@media (width < 48rem) {
+  footer {
+    --text-muted: #bdbdbd;
+    --accent: var(--accent-on-dark);
+
+    padding-bottom: 7rem;
+    border-top: 0;
+    background: var(--text);
+    color: var(--bg);
+  }
+}
 </style>
