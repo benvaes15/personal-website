@@ -6,6 +6,7 @@
       <NuxtPage />
     </main>
     <AppFooter />
+    <MobileNav />
   </div>
 </template>
 <style scoped>
