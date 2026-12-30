@@ -1,6 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ["@nuxtjs/seo", "@nuxt/fonts", "@nuxt/image"],
+  modules: ["@nuxtjs/seo", "@nuxt/fonts", "@nuxt/image","@nuxt/content"],
   compatibilityDate: "2025-07-15",
   devtools: { enabled: false },
   css: ["~/assets/css/main.css"],
