@@ -14,4 +14,7 @@ export default defineNuxtConfig({
       "Developer in Belgium. Building, learning and writing it down.",
     defaultLocale: "en",
   },
+  content: {
+    experimental: { sqliteConnector: "native" },
+  },
 });
