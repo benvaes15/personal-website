@@ -10,7 +10,7 @@ export default defineContentConfig({
                 tech: z.array(z.string()),
                 status: z.enum(["In progress", "Completed"]),
                 image: z.string().optional(),
-                order: z.number(),
+                date: z.date(),
             })
         })
     }

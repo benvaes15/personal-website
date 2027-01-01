@@ -1,9 +1,9 @@
 ---
 title: benvaes.be
-description: rebuilding my personal site from scratch
-tech: [Nuxt,Typescript]
+description: Rebuilding my personal site from scratch
+tech: [Nuxt,TypeScript]
 status: In progress
-order: 1
+date: 2026-12-03
 ---
 
 Here comes the story.
