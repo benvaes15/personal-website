@@ -9,10 +9,17 @@ const { data: projects } = await useAsyncData("projects", () =>
 const search = ref("");
 const sort = ref<"date" | "title">("date");
 
+const statuses = ["All", "In progress", "Completed"] as const;
+const status = ref<(typeof statuses)[number]>("All");
+
 const visibleProjects = computed(() => {
   const term = search.value.trim().toLowerCase();
 
   return (projects.value ?? [])
+      .filter(
+          (project) =>
+              status.value === "All" || project.status === status.value,
+      )
       .filter((project) =>
           `${project.title} ${project.description} ${project.tech.join(" ")}`
               .toLowerCase()
@@ -33,6 +40,18 @@ const visibleProjects = computed(() => {
       Things I’ve built, for myself and for people I know. Some finished, some
       still in progress.
     </p>
+
+    <div class="filters" role="group" aria-label="Filter projects by status">
+      <button
+          v-for="option in statuses"
+          :key="option"
+          type="button"
+          :aria-pressed="status === option"
+          @click="status = option"
+      >
+        {{ option }}
+      </button>
+    </div>
 
     <div class="controls">
       <input
@@ -80,11 +99,34 @@ const visibleProjects = computed(() => {
   font-size: var(--size-lead);
 }
 
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-5);
+}
+
+.filters button {
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--text-muted);
+  border-radius: 1.5rem;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.filters button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
 .controls {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: var(--space-5) 0;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 var(--space-5);
 }
 
 .controls input,
@@ -98,6 +140,11 @@ const visibleProjects = computed(() => {
   font: inherit;
 }
 
+.controls input {
+  flex: 1;
+  min-width: 0;
+}
+
 .controls select {
   padding-right: 3rem;
   appearance: none;
@@ -105,6 +152,7 @@ const visibleProjects = computed(() => {
     no-repeat right 1.25rem center;
 }
 
+.filters button:focus-visible,
 .controls input:focus-visible,
 .controls select:focus-visible {
   outline: 2px solid var(--accent);
@@ -119,11 +167,11 @@ const visibleProjects = computed(() => {
 
 @media (min-width: 48rem) {
   .controls {
-    flex-direction: row;
+    gap: var(--space-2);
   }
 
   .controls input {
-    width: 20rem;
+    flex: 0 0 20rem;
   }
 
   .grid {
