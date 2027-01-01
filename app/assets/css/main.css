@@ -32,6 +32,7 @@
   --space-4: 2rem;
   --space-5: 3rem;
   --space-section: clamp(5rem, 3.14rem + 7.62vw, 10rem);
+  --space-top: clamp(3.5rem, 2.94rem + 2.29vw, 5rem); /* 56px → 80px */
   --space-page: clamp(1.5rem, -0.73rem + 9.14vw, 7.5rem);
 }
 body {
