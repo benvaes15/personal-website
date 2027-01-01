@@ -5,7 +5,11 @@
     >
     <nav aria-label="Main">
       <NuxtLink to="/about">About</NuxtLink>
-      <NuxtLink to="/projects">Projects</NuxtLink>
+      <NuxtLink
+        to="/projects"
+        :class="{ 'router-link-active': $route.path.startsWith('/projects') }"
+        >Projects</NuxtLink
+      >
       <NuxtLink to="/journal">Journal</NuxtLink>
       <NuxtLink to="/contact">Contact</NuxtLink>
     </nav>
